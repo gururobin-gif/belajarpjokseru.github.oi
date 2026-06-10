@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitGuru Student Portal & EduProgress App v2026</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#050512',
+                        deepGlass: 'rgba(11, 11, 28, 0.75)',
+                        borderGlass: 'rgba(255, 255, 255, 0.08)',
+                        neonPurple: '#a855f7',
+                        neonCyan: '#06b6d4',
+                        neonEmerald: '#10b981',
+                        neonAmber: '#f59e0b',
+                        neonRed: '#ef4444'
+                    },
+                    boxShadow: {
+                        'neon-glow': '0 0 25px rgba(168, 85, 247, 0.45)',
+                        'cyan-glow': '0 0 25px rgba(6, 182, 212, 0.45)',
+                        'emerald-glow': '0 0 25px rgba(16, 185, 129, 0.45)',
+                        'amber-glow': '0 0 25px rgba(245, 158, 11, 0.45)',
+                        'glass-inner': 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.15)'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #03030d;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(168, 85, 247, 0.15) 0px, transparent 45%),
+                radial-gradient(at 90% 90%, rgba(6, 182, 212, 0.15) 0px, transparent 45%),
+                radial-gradient(at 50% 50%, rgba(10, 10, 25, 0.85) 0px, transparent 100%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Custom Smooth Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(3, 3, 12, 0.95);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(168, 85, 247, 0.35);
+            border-radius: 9999px;
+            border: 2px solid rgba(3, 3, 12, 0.95);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(6, 182, 212, 0.6);
+        }
+        /* Soft Floating Glassmorphism animation */
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-8px) scale(1.01); }
+        }
+        .float-glass {
+            animation: subtleFloat 8s ease-in-out infinite;
+        }
+    </style>
+
+    <!-- React, Babel & Lucide Icons CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Container Utama React -->
+    <div id="root" class="w-full min-h-screen flex flex-col"></div>
+
+    <script type="text/babel">
+        // ==========================================
+        // DEKLARASI DATA & VARIABEL GLOBAL (WAJIB DI PALING ATAS)
+        // ==========================================
+        const CLASSES = ['7A', '7B', '7C', '7D', '7E', '7F', '7G', '7H', '8A', '8B', '9A', '9B'];
+        const STUDENT_DATA = {
+            "7A": ["ABELLA PRISA PIYANDI", "ACHMAD AZZAM FADILLAH", "ACHMAD MURTAQI", "ADELIA PUTRI NABILAH", "ALFIAN SHAHUDDIN ALI", "ALIF APRILIANSYAH", "ANISHA HUSNIYYAH RIFANA", "ASSYA ARISKA MAHARANI PUTRI", "AUFA RAMADHAN", "DICKY MULYADI SAPUTRA", "DONITA KAYLA RAMADHANI", "EMA NURMALA ATUZ ZAHRA", "ERLIANA APRILIA", "ERSA OCTAVIA", "FADHIIL APRILIANSYAH", "HABILL ZACKARIA", "JESEN VICKY ALERIANO", "KAILLA ARIANTI KALISTA", "MALVIN JULIAN", "MU'AMMAR KHAFI", "MUHAMAD ILHAM", "MUHAMMAD AL FAHRIZAL", "MUHAMMAD RIZIQ", "MUHAMMAD YUSUF BENARTU", "NAZWA FEBRIYANTI PUTRI", "NAZWA SABRINA", "NUGIE PRASETYO", "RAISYAH AURELIA KASTMIRRUDIN", "REFINA ANANDITA PUSPITASARI", "RIFKI ADITYA", "RIKY GUNTARA", "SETIAWAN", "SHIKA AQILAH MUHARIYANSYAH", "TASYA ARDILLAH PUTRI"],
+            "7B": ["ADAM RIZKI SYAHBANA", "AFIKAH LOVIANA", "ALFADJRI SAHIDILLAH", "ALIFFA JULIANA AGUSTIN", "ARDIANSYAH", "ARFAN MIRZA RAZIQ", "AULIA SAFIRA", "AVINA INDAH SUSANTI", "CARISSA PUTRI HANDOKO", "ERVIN AIRLANGGA YASIN", "FAIZ ZAIDAAN", "FANNY DIAZ AULIA", "HAFIZ MAULANA", "HANDIKA PRATAMA", "IBNU NDARU BASTIAN", "JAVAS AL BARRA THAHER", "JOHAN FEBRIANSYAH", "KEISYA PUTRI NAZHRILLIA", "MARISA SEPTIYANI", "MIKA RESA FIRANDA", "MUHAMAD ISLAH HIDAYAT", "MUHAMMAD ALFIAN BUSTOMI", "MUHAMMAD HAFIZH A'ISY", "MUHAMMAD KHILAL WAFI", "MUHAMMAD SHADIQ YUAD LUBIS", "NOUFAL RADITYA RAHMAN", "NUR AFIFAH PUTRI", "NUR IKHSAN", "RIDHA KHAIRUNNISA", "RIFKI ARDIANSYAH", "RIZA BELLA ANGGIANI", "SABRINA NURUL HIKMAH", "SITI GUPRONAH", "SUHADA", "SYIRIL FATIR ALBUQORI"],
+            "7C": ["ABDILLAH ZAHID BASYARI", "AFWA ZUNNISWAH", "AHMAD DAVID FERDIYANTO", "ALYA WIGUNA", "APRILIA NURMALASARI", "ARJUN FIRMANSYAH", "CANDRA GUMILAR", "DANENDRA ADIS PRADIPTA", "FAHMI HERMANTO", "FATIH ELSHARAWI", "GHIA AUFA VALAREY", "GILANG DWI PUTRA", "GUSMY ZULFA ROSHI", "IKRAM HASBUNALLAH", "KESHYA QORY ANNUR", "KEVIN SYAILENDRA KURNIAWAN", "KHAIRA THALITA MALIK", "LAIQA AFIQAH LUBENA", "MIRZA RAMADAN ALDIANO", "MUHAMAD IKO SYAHPUTRA", "MUHAMAD RIZKI", "MUHAMMAD AKBAR", "MUHAMMAD ALI RASYID AL BARQAH", "MUHAMMAD SYAHRULLAH HARDIYANTO", "NONI AULIA", "NOVAL SAPUTRA", "NUR KHOLIQ", "NURUL APRILIANI", "RAFKA AKBAR AL FAREZQY", "RIZQI KHAIRULLAH", "SABRINA LESTARI", "SALMA AYUNDARI", "SARAH ASSYIFAH", "SITI KHASANAH", "VERONICA FAUZIA AGATA", "VINO ADRENALIN REYNALDO"],
+            "7D": ["AHMAD FAUZAN AL BATAWI", "AHNAF ZAIDAN RIFIANZA", "ALDILLA ANANDA WIJAYA", "ALFANDIO AKBAR", "ARDIYAN SAPUTRA", "AUURIYAH ADARA", "AZKA ARDIANSYAH", "BENNAS DESKY ALVARO", "DASTAN ARSHAKA PRASETYO", "EZA AL FATIHI PRATAMA", "FAHIRA PUSPITA SARI", "FEBY ANDINA", "FIRZA NUR AFIKA", "GAVIN EVANO", "INAYA IZZATUNNISA", "KELVIN ARDIANSYAH", "LATIF JAYA PERKASA", "LYRA FIRSHA", "MALIKA ZAMYA ABI", "MUHAMMAD ARHAM", "MUHAMMAD FAHRIZ", "MUHAMMAD LUTHFI ARIFAT", "MUHAMMAD YUSUF AL BUWAITHY", "NADYA SAVHIRA RAMADHANI", "NAVIS RAYYAN ALKHALIFI", "PRINCESSA AILSYA IRAWAN", "PUSPA KIRANA LOKATARA", "RACHEL AULIA", "RAGA YUDHISTIRA", "RONAL SAPUTRA SIHITE", "SHAFIRA NUR AZIZAH", "SITI SUAEBA", "VINO HERMAWAN", "WAHYU SAPUTRA", "ZAHIRA NURUL AWALIYAH", "ZAINUL HILMI"],
+            "7E": ["ABEDNEGO DAVE WILSON SILABAN", "AISYAH SAFIRA", "ALVINO RADITYA HIDAYAT", "ANANDA LIZIANA PUTRI", "AXEL ALVARO HUTABARAT", "BINTANG BAYU UTAMA", "CAHYA PUTRI SAQILA", "DEWA AIRLANGGA", "DWI ANDINI", "FENTIANY PUTRI GUNA", "GABRIEL SIWIH KAINDEH", "ILYASA MAULANA", "IRFAN SYARIFUDIN", "JIHAN AYU ANJANI", "JINGGA", "LUTFI IZHAMI PASHA", "MASTOR BRENDEN PARDAMEAN", "MAULANA HASANUDIN", "MEISYA OLIVIANDA DEWI", "MEY ANGELIKA SITORUS", "MOZA AULIA PUTRI", "MUHAMMAD ARKAN", "MUHAMMAD IPKIS DAVA ALFARO", "MUZDALIFAH", "MUZHAFFAR NABIL EL GHIFARI", "NASYWAH ASSYIFA", "NEFAL FASURYA", "PUTRI DANIYAH NOVELLIA", "RAMZI KHOLILULLAH", "RANDO PRATAMA", "SABIL BAAQIY", "SAFALIA PASIH", "SALSABILA URYA AVRILIA", "SAYIDINNA ALI YUSUF IRAWAN", "SULTAN ABDUL AZIS", "ZANUAR HILMI"],
+            "7F": ["ADY KHOIRU NIZZAM", "AHMAD MUSTOFA BIKRI", "AISYAH AULIA PUTRI", "ANISA FITRI", "ARIMBI EKA SUSANTO", "AZZAHRA MAHARANI", "CAHAYA CINTA WIGUNA", "DAVA ALYIANSAH", "DIMAS ADEANSYAH", "FAHRI YULIANTO", "FENDY DWI LESMANA", "GHINA DAFA JANEETA", "HELMIANSYA OKTYADI", "IRAMADAN DWIURI PUTRA", "ISNAN ALAM SYAH", "MELINDA KHUMALASARI", "MISBAHUL ANAM", "MUHAMMAD AUFAL KAMAL", "MUHAMMAD NAFIZ TIYOT", "MUHAMMAD RAFASYA RAMADHAN", "NABILATU ZAHRAH", "NAJUWAH PUTRI", "NAOMI PUTRI CAHAYA", "NIZAR MIFTAHUR RIZKI", "QUENSHA OKTATIANA ALVIAN", "RAFFA NOVRIANSYAH", "RAFKA DESTA ANANDA", "RAISHA QISTINA QAIREEN", "RATRIYA ZAHRA RAHMANDA", "RESHA REGY KHALLFANY", "SAFI MAULANA IKHWAN", "SAHHALAL LOHU FIRIZIQ", "SILFA NURHAYATI", "SURYA DWI ANDHIKA", "VIOLA TERRA KOBAN"],
+            "7G": ["AISYAH PUTRI SUHENDAR", "AKHMAD KHAIRUL ANAM", "ALI ZAINAL ABIDIN", "ANDRIYANTO", "ANGGA SUKMA WIJAYA", "ARSYAQ NABIL MUSYAFFA", "ARYA PRADANA LUBIS", "BANGKIT", "CALVIN GUNAWAN WISNO", "CLARISA DANIELLA", "DIMAS TARA TRI SAPUTRA", "DISCA PUTRI NATASYAH", "FELICIA ALLECHA PUTRI", "GWEN AZKYA CETTA", "HELGA ZAHIRAH DELAWOLO", "JAMHARI ANWAR", "KAYLA NURZAHWA", "KHAERANI MAULIDA", "LIFTA AULIA KIRANA", "MUHAMAD KHAIRI", "MUHAMBAR RESTU AMRAN", "MUTIA VERONIKA AZZAHRA", "NATASHA SABIL", "NAYLA PUTRI MAULANA", "NAZELA", "NOUFAL DWI SAPUTRA", "PUTRI NANDIA", "RAFARDHAN ATHALLA", "RAISYA AQILA SETIAWAN", "RAMADHAN SULAEMAN", "RIAN MUSTARI PUTRA", "RIVALDO HERLANDO PAMUNGKAS", "SAKHIH KHOERUL AL MUBTADI'IN", "SILVI PRISILIA GUNAWAN", "SYAUQI RAMADHAN", "ZAKKI KURNIAWAN"],
+            "7H": ["AGIL BAIDILAH", "ANTHONY BUDIMAN", "ASYRAF HAZIM BAHRI", "AURA NABILA IZZATHI", "AZZAM MUSYAFFA KHAIRULLAH", "BENING", "CANDRA KUSUMA NURHIDAYAT", "DIVA ZITA", "FANDY INDRA LESMANA", "FARHAN ARDIYANSYAH", "FINA PUTRI ANGRAENI", "FIRMANA SUCI", "IBRAL ALFARIZI", "ISNA NOVIYANTI", "JESEN VICKO ALERIANO", "KARUNIA BONA PASOGIT SIHITE", "KHALISA SAFIA ZAHRA", "MARIA KRISTIN", "MUHAMAD LINTANG PRIBADI", "MUHAMAD RISKI NAUFAL", "MUHAMMAD RIFKY ADITYA", "NAURA ADIVA HIDAYAT", "NAYSILA JULIANI", "NAZUA ALISA PUTRI", "NIZAM SYAHPUTRA", "NOVAL RIAN SAPUTRA", "PANJI DWI ANUGRAH", "RAISYA DWI WANI PUTRI", "RICKY ALDIANSYAH", "RIFFAT RIZKI PRATAMA", "SABRINA ARFA ANINDYA", "TESALONIKA ALMAYRRA JOFANNY RUMAGESAN", "TOBIAS CHRISTON", "VANESSA VIRGINIA ARYANTI", "VIYANS MAHARANI SITUMEANG", "WAHYU RIDWAN SAPUTRA"],
+            "8A": ["ANDI SETIAWAN", "BELLA CITRA", "DANIEL PRATAMA", "ELISA FITRIANI", "GALIH WICAKSONO", "HANI NURAINI"],
+            "8B": ["FARHAN ALFARIZI", "KAYLA MAHARANI", "RIAN SYAHPUTRA", "SITI AISYAH", "YUSUF MAULANA"],
+            "9A": ["ADITYA NUGRAHA", "DIAN LESTARI", "IKBAL RAMADHAN", "MUTIA AZZAHRA", "RENDY PRASETYO"],
+            "9B": ["BAGUS TRIONO", "NINA HERLINA", "RIZKY FAUZI", "TANIA PUTRI", "ZACKY ALFARIZ"]
+        };
+
+        // ==========================================================
+        // ARRAY BASIS DATA PEMBELAJARAN 8 BAB BARU KURIKULUM MERDEKA
+        // ==========================================================
+        const INITIAL_HANDBOOK = [
+            {
+                id: "bab-1",
+                nomor: "Bab 1",
+                judul: "Permainan Invasi (Materi Sepak Bola, Bola Basket, Bola Tangan)",
+                topikUtama: ["Sepak Bola", "Bola Basket", "Bola Tangan"],
+                cp: "Peserta didik dapat menganalisis dan mempraktikkan variasi serta kombinasi keterampilan gerak spesifik dan taktik permainan invasi secara efektif.",
+                tp7: "Mempraktikkan variasi gerak spesifik menendang/mengoper, menghentikan, dan menggiring bola pada permainan sepak bola/bola tangan.",
+                tp8: "Menerapkan kombinasi gerak spesifik dan taktik dasar menyerang serta bertahan dalam permainan bola besar yang dimodifikasi.",
+                tp9: "Meringkas dan menganalisis efektivitas strategi permainan serta merumuskan perbaikan mekanika gerak dalam tim permainan invasi.",
+                dimensiPancasila: ["Gotong Royong", "Mandiri", "Bernalar Kritis"]
+            },
+            {
+                id: "bab-2",
+                nomor: "Bab 2",
+                judul: "Permainan Net (Materi Bola Voli, Bulu Tangkis, Tenis Meja)",
+                topikUtama: ["Bola Voli", "Bulu Tangkis", "Tenis Meja"],
+                cp: "Peserta didik mampu menunjukkan kemampuan dalam mempraktikkan dan mengevaluasi keterampilan gerak spesifik serta taktik bermain permainan net.",
+                tp7: "Mempraktikkan gerak spesifik passing bawah dan atas (bola voli) serta servis dan pukulan dasar (bulu tangkis/tenis meja).",
+                tp8: "Menerapkan variasi dan kombinasi gerak spesifik serta penempatan posisi (taktik penempatan bola) dalam permainan net secara berpasangan.",
+                tp9: "Mengevaluasi kesalahan mekanika gerak pukulan/passing dan menyusun rencana perbaikan mandiri untuk meningkatkan akurasi.",
+                dimensiPancasila: ["Mandiri", "Bernalar Kritis", "Kreatif"]
+            },
+            {
+                id: "bab-3",
+                nomor: "Bab 3",
+                judul: "Permainan Lapangan / Bola Kecil (Materi Kasti, Rounders, Softball, Tenis Lapangan)",
+                topikUtama: ["Kasti", "Rounders", "Softball", "Tenis Lapangan"],
+                cp: "Peserta didik dapat mempraktikkan dan menganalisis variasi gerak dasar memukul, melempar, dan menangkap pada berbagai permainan lapangan.",
+                tp7: "Mempraktikkan teknik dasar melempar dan menangkap bola melambung/mendatar, serta memukul bola menggunakan pemukul kasti/rounders.",
+                tp8: "Menerapkan kombinasi keterampilan teknik dasar dan taktik penjagaan lapangan (fielding) dalam situasi permainan simulasi.",
+                tp9: "Menyusun strategi taktik mematikan lawan (run-out/tag-out) secara kolektif dan menganalisis efektivitas pola penyerangan tim.",
+                dimensiPancasila: ["Mandiri", "Gotong Royong", "Kreatif"]
+            },
+            {
+                id: "bab-4",
+                nomor: "Bab 4",
+                judul: "Atletik (Materi Jalan Cepat, Lari Sprint/Estafet, Lompat Jauh, Tolak Peluru/Cakram)",
+                topikUtama: ["Jalan Cepat", "Lari Sprint / Estafet", "Lompat Jauh", "Tolak Peluru / Lempar Cakram"],
+                cp: "Peserta didik mampu mempraktikkan variasi dan kombinasi gerak dasar atletik sesuai dengan prinsip biomekanika yang benar.",
+                tp7: "Mempraktikkan gerak spesifik start jongkok, lari jarak pendek, posisi badan saat jalan cepat, dan pendaratan lompat jauh.",
+                tp8: "Menerapkan kombinasi teknik perpindahan tongkat estafet dan optimalisasi fase tolakan pada olahraga tolak peluru/lempar cakram.",
+                tp9: "Menganalisis efektivitas mekanika gerak (sudut tolakan dan ayunan lengan) untuk mencapai hasil jarak atau waktu maksimal.",
+                dimensiPancasila: ["Mandiri", "Bernalar Kritis", "Disiplin"]
+            },
+            {
+                id: "bab-5",
+                nomor: "Bab 5",
+                judul: "Beladiri (Pencak Silat)",
+                topikUtama: ["Sikap Pasang", "Kuda-kuda", "Pukulan & Tendangan", "Tangkisan & Elakan"],
+                cp: "Peserta didik mampu menunjukkan keterampilan gerak spesifik seni beladiri serta memahami nilai-nilai mental spiritual di dalamnya.",
+                tp7: "Mempraktikkan variasi sikap pasang, arah melangkah, kuda-kuda dasar, dan teknik pukulan serta tendangan lurus.",
+                tp8: "Menerapkan kombinasi gerak menyerang dan bertahan menggunakan variasi tangkisan, elakan, dan hindaran dalam simulasi tanding tunggal.",
+                tp9: "Memperagakan jurus tunggal wajib secara runtut dengan memperhatikan keindahan gerak, kemantapan teknik, dan ekspresi.",
+                dimensiPancasila: ["Berakhlak Mulia", "Mandiri", "Kreatif"]
+            },
+            {
+                id: "bab-6",
+                nomor: "Bab 6",
+                judul: "Aktivitas Gerak Berirama (Senam Irama)",
+                topikUtama: ["Langkah Kaki", "Ayunan Lengan", "Koreografi Musik / Alat Simpai & Gada"],
+                cp: "Peserta didik mampu mempraktikkan dan menciptakan variasi rangkaian gerak ritmik secara serasi dan kreatif.",
+                tp7: "Mempraktikkan gerak dasar langkah kaki (biasa, rapat, keseimbangan) dan ayunan satu/dua lengan mengikuti ketukan tanpa musik.",
+                tp8: "Menerapkan kombinasi rangkaian langkah kaki dan ayunan lengan menjadi satu koreografi pendek menggunakan iringan musik/lagu daerah.",
+                tp9: "Merancang dan mendemonstrasikan rangkaian gerak berirama kustom secara berkelompok dengan memanfaatkan alat bantu (simpai/pita/gada).",
+                dimensiPancasila: ["Kreatif", "Gotong Royong", "Harmoni"]
+            },
+            {
+                id: "bab-7",
+                nomor: "Bab 7",
+                judul: "Kebugaran Jasmani",
+                topikUtama: ["Sirkuit Training", "Target Heart Rate (THR)", "Evaluasi TKJI & Bleep Test"],
+                cp: "Peserta didik mampu merancang prinsip latihan fisik secara mandiri untuk memelihara dan meningkatkan status kebugaran jasmani.",
+                tp7: "Mempraktikkan berbagai jenis latihan sirkuit dasar untuk melatih kekuatan otot (push-up, sit-up) dan kelenturan sendi tubuh.",
+                tp8: "Menghitung target denyut nadi latihan (Target Heart Rate) dan mempraktikkan latihan daya tahan kardiorespiratori (aerobik).",
+                tp9: "Mengevaluasi status kebugaran jasmani mandiri menggunakan instrumen tes standar (seperti TKJI/Bleep Test) dan menyusun program latihan mingguan.",
+                dimensiPancasila: ["Mandiri", "Bernalar Kritis", "Kesehatan Fisik"]
+            },
+            {
+                id: "bab-8",
+                nomor: "Bab 8",
+                judul: "Pola Hidup Sehat & Pencegahan Cedera",
+                topikUtama: ["Isi Piringku", "Pubertas & Perubahan Fisik", "Anti-Adiksi Narkoba", "Prosedur P3K Mandiri"],
+                cp: "Peserta didik memahami konsep pola hidup sehat dan memiliki keterampilan preventif serta responsif terhadap ancaman penyakit atau cedera.",
+                tp7: "Menganalisis konsep gizi seimbang melalui pemahaman 'Isi Piringku' dan menerapkannya dalam menu makanan sehari-hari.",
+                tp8: "Memahami perubahan fisik dan psikis masa pubertas serta mengidentifikasi tindakan preventif terhadap bahaya pergaulan bebas dan adiksi narkoba.",
+                tp9: "Mendemonstrasikan prosedur tindakan Pertolongan Pertama Pada Kecelakaan (P3K) pada jenis cedera ringan saat beraktivitas fisik sehari-hari.",
+                dimensiPancasila: ["Amanah Tubuh", "Tegas Menolak", "Bernalar Kritis", "Empati Respon"]
+            }
+        ];
+
+        // ==========================================================
+        // 2. RENDERING AMAN IKON LUCIDE (INTERNAL SVG DEFINITIONS - FIXED FRAGMENTS)
+        // ==========================================================
+        const LucideIcon = ({ name, className = "w-4 h-4" }) => {
+            const svgPaths = {
+                "dumbbell": <path d="m6.5 6.5 11 11M21 21l-3-3M3 3l3 3M19 16l3-3-3-3-3 3M5 8l3-3-3-3-3 3M11 5l3 3-3 3-3-3M16 19l3-3-3-3-3 3" />,
+                "user": <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />,
+                "shield-check": <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 11l2 2 4-4" />,
+                "lock": <><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>,
+                "chevron-down": <path d="m6 9 6 6 6-6" />,
+                "chevron-up": <path d="m18 15-6-6-6 6" />,
+                "check-circle": <><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></>,
+                "alert-triangle": <><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></>,
+                "log-out": <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />,
+                "book-open": <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />,
+                "settings": <><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 1 1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></>,
+                "video": <><path d="m22 8-6 4 6 4V8Z" /><rect x="2" y="6" width="14" height="12" rx="2" ry="2" /></>,
+                "file-text": <><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></>,
+                "external-link": <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" />,
+                "award": <><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></>,
+                "sparkles": <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />,
+                "refresh-cw": <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M3 21v-5h5" />,
+                "play": <polygon points="5 3 19 12 5 21 5 3" />,
+                "square": <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />,
+                "heart": <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />,
+                "plus": <><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></>,
+                "activity": <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />,
+                "link2": <path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8" />,
+                "send": <><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></>,
+                "info": <><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></>
+            };
+
+            return (
+                <svg 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round" 
+                    className={className}
+                >
+                    {svgPaths[name] || <circle cx="12" cy="12" r="10" />}
+                </svg>
+            );
+        };
+
+        // ==========================================================
+        // III. STRUKTUR KARTU LOGIN (AuthLoginComponent)
+        // ==========================================================
+        function AuthLoginComponent({ CLASSES, STUDENT_DATA, onLoginSuccess }) {
+            const [loginTab, setLoginTab] = React.useState('student'); // 'student' atau 'teacher'
+            const [selectedClass, setSelectedClass] = React.useState('');
+            const [studentList, setStudentList] = React.useState([]);
+            const [selectedStudent, setSelectedStudent] = React.useState('');
+            const [guruCode, setGuruCode] = React.useState('');
+            const [loginError, setLoginError] = React.useState('');
+
+            // Memperbarui dropdown siswa secara dinamis begitu kelas terpilih
+            React.useEffect(() => {
+                if (selectedClass && STUDENT_DATA[selectedClass]) {
+                    setStudentList(STUDENT_DATA[selectedClass]);
+                    setSelectedStudent(''); // Reset pilihan siswa
+                } else {
+                    setStudentList([]);
+                }
+            }, [selectedClass, STUDENT_DATA]);
+
+            const handleStudentSubmit = (e) => {
+                e.preventDefault();
+                setLoginError('');
+
+                if (!selectedClass) {
+                    setLoginError('Harap tentukan pilihan kelas Anda terlebih dahulu.');
+                    return;
+                }
+                if (!selectedStudent) {
+                    setLoginError('Harap tentukan nama Anda dari daftar.');
+                    return;
+                }
+
+                // AUTO-GRADE MATCHING: Deteksi angka depan kelas (contoh: "7C" -> grade: 7)
+                const extractedGrade = parseInt(selectedClass.charAt(0)) || 7;
+
+                onLoginSuccess({
+                    role: 'siswa',
+                    name: selectedStudent,
+                    kelas: selectedClass,
+                    jenjang: extractedGrade,
+                    nisn: "01" + Math.floor(10000000 + Math.random() * 90000000)
+                });
+            };
+
+            const handleGuruSubmit = (e) => {
+                e.preventDefault();
+                setLoginError('');
+
+                const cleanCode = guruCode.trim().toUpperCase();
+                if (cleanCode === 'GURU' || cleanCode === 'ADMIN' || cleanCode === '2026-GURU') {
+                    onLoginSuccess({
+                        role: 'guru',
+                        name: 'Pak Budi Setiawan, S.Pd.',
+                        nip: '19850314 201001 1 002'
+                    });
+                } else {
+                    setLoginError('Kredensial Guru salah! Gunakan: GURU, ADMIN, atau 2026-GURU');
+                }
+            };
+
+            return (
+                <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-midnight">
+                    {/* Background Decorative Blur Orbs */}
+                    <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-neonPurple/10 rounded-full filter blur-3xl animate-pulse"></div>
+                    <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-neonCyan/10 rounded-full filter blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+
+                    {/* Centered Card (Futuristic Midnight Neo-Glassmorphism v2026) */}
+                    <div className="w-full max-w-md bg-deepGlass border border-borderGlass rounded-3xl p-6 md:p-8 shadow-neon-glow backdrop-blur-md relative z-10 float-glass">
+                        
+                        {/* Header Brand */}
+                        <div className="text-center mb-6">
+                            <div className="inline-flex p-3 bg-neonPurple/10 text-neonPurple rounded-2xl mb-3 border border-neonPurple/30">
+                                <LucideIcon name="dumbbell" className="w-8 h-8 text-neonPurple" />
+                            </div>
+                            <h1 className="heading-font text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-neonPurple via-neonCyan to-neonEmerald drop-shadow-[0_2px_15px_rgba(168,85,247,0.3)]">
+                                FITGURU v2.0
+                            </h1>
+                            <p className="text-[11px] text-slate-400 mt-1 uppercase font-mono tracking-widest">
+                                Sistem Kendali Pembelajaran & Buku Saku Digital
+                            </p>
+                        </div>
+
+                        {/* Error Alert */}
+                        {loginError && (
+                            <div className="mb-4 p-3 rounded-xl bg-neonRed/10 border border-neonRed/30 text-red-300 text-xs flex items-center gap-2 animate-pulse">
+                                <LucideIcon name="alert-triangle" className="w-4 h-4 shrink-0 text-neonRed" />
+                                <span>{loginError}</span>
+                            </div>
+                        )}
+
+                        {/* Sistem Navigasi Tab Login */}
+                        <div className="flex border-b border-borderGlass mb-5 pb-2">
+                            <button 
+                                type="button"
+                                onClick={() => { setLoginTab('student'); setLoginError(''); }}
+                                className={`flex-1 pb-2.5 text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 ${loginTab === 'student' ? 'text-neonPurple border-b-2 border-neonPurple font-bold' : 'text-slate-400 hover:text-white'}`}
+                            >
+                                <LucideIcon name="user" className="w-4 h-4" /> Portal Siswa
+                            </button>
+                            <button 
+                                type="button"
+                                onClick={() => { setLoginTab('teacher'); setLoginError(''); }}
+                                className={`flex-1 pb-2.5 text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 ${loginTab === 'teacher' ? 'text-neonCyan border-b-2 border-neonCyan font-bold' : 'text-slate-400 hover:text-white'}`}
+                            >
+                                <LucideIcon name="shield-check" className="w-4 h-4" /> Akses Guru / Admin
+                            </button>
+                        </div>
+
+                        {/* ISI KONTEN PORTAL SISWA (Dropdown Otomatis Dinamis) */}
+                        {loginTab === 'student' ? (
+                            <form onSubmit={handleStudentSubmit} className="space-y-4">
+                                <div>
+                                    <label className="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1.5 font-mono">Pilih Kelas</label>
+                                    <div className="relative">
+                                        <select
+                                            value={selectedClass}
+                                            onChange={(e) => setSelectedClass(e.target.value)}
+                                            className="w-full bg-midnight/90 border border-borderGlass rounded-xl py-2.5 px-4 text-slate-200 text-xs focus:outline-none focus:border-neonPurple focus:ring-1 focus:ring-neonPurple appearance-none cursor-pointer"
+                                        >
+                                            <option value="">-- Pilih Kelas Anda --</option>
+                                            {CLASSES.map((cls) => (
+                                                <option key={cls} value={cls}>Kelas {cls}</option>
+                                            ))}
+                                        </select>
+                                        <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none text-slate-400">
+                                            <LucideIcon name="chevron-down" className="w-4 h-4" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1.5 font-mono">Pilih Nama Anda</label>
+                                    <div className="relative">
+                                        <select
+                                            value={selectedStudent}
+                                            onChange={(e) => setSelectedStudent(e.target.value)}
+                                            disabled={!selectedClass}
+                                            className={`w-full bg-midnight/90 border border-borderGlass rounded-xl py-2.5 px-4 text-slate-200 text-xs focus:outline-none focus:border-neonPurple focus:ring-1 focus:ring-neonPurple appearance-none cursor-pointer ${!selectedClass ? 'opacity-45 cursor-not-allowed' : ''}`}
+                                        >
+                                            {!selectedClass ? (
+                                                <option value="">Pilih kelas Anda terlebih dahulu...</option>
+                                            ) : (
+                                                <>
+                                                    <option value="">-- Cari Nama Lengkap Anda --</option>
+                                                    {studentList.map((stud, idx) => (
+                                                        <option key={idx} value={stud}>{stud}</option>
+                                                    ))}
+                                                </>
+                                            )}
+                                        </select>
+                                        <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none text-slate-400">
+                                            <LucideIcon name="chevron-down" className="w-4 h-4" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    className="w-full mt-6 py-3 bg-gradient-to-r from-neonPurple to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold rounded-xl text-xs transition-all duration-300 transform active:scale-95 shadow-neon-glow flex items-center justify-center gap-1.5"
+                                >
+                                    <span>Masuk Portal Siswa</span>
+                                    <LucideIcon name="sparkles" className="w-4 h-4" />
+                                </button>
+                            </form>
+                        ) : (
+                            /* ISI KONTEN AKSES GURU */
+                            <form onSubmit={handleGuruSubmit} className="space-y-4">
+                                <div>
+                                    <label className="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1.5 font-mono">Masukkan Kode Sandi Akses Guru</label>
+                                    <div className="relative">
+                                        <input
+                                            type="password"
+                                            value={guruCode}
+                                            onChange={(e) => setGuruCode(e.target.value)}
+                                            placeholder="GURU / ADMIN / 2026-GURU..."
+                                            className="w-full bg-midnight/90 border border-borderGlass rounded-xl py-2.5 px-4 pl-11 text-slate-200 text-xs placeholder-slate-500 focus:outline-none focus:border-neonCyan focus:ring-1 focus:ring-neonCyan"
+                                        />
+                                        <div className="absolute inset-y-0 left-3.5 flex items-center text-slate-500">
+                                            <LucideIcon name="lock" className="w-4 h-4" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="p-3 rounded-2xl bg-amber-950/20 border border-neonAmber/20 text-[11px] text-amber-300 leading-relaxed font-mono">
+                                    <span className="font-bold block mb-1">💡 Sandbox Access Key:</span>
+                                    Masukkan kode sandi <strong>GURU</strong>, <strong>ADMIN</strong>, atau <strong>2026-GURU</strong> untuk menguji otorisasi panel pendidik.
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    className="w-full mt-6 py-3 bg-gradient-to-r from-neonAmber to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-midnight font-bold rounded-xl text-xs transition-all duration-300 transform active:scale-95 shadow-amber-glow flex items-center justify-center gap-1.5"
+                                >
+                                    <span>Verifikasi Akses Guru</span>
+                                    <LucideIcon name="shield-check" className="w-4 h-4 text-midnight" />
+                                </button>
+                            </form>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        // ==========================================================
+        // IV. KOORDINATOR APLIKASI UTAMA (FitGuruApp)
+        // ==========================================================
+        function FitGuruApp() {
+            // Sesi Pengguna: Default diinisialisasi NULL agar mengunci aplikasi di awal
+            const [userSession, setUserSession] = React.useState(null);
+            
+            // State Navigasi Tab
+            const [activeTab, setActiveTab] = React.useState('handbook');
+
+            // State Interaktif Bab / Handbook (Tab 3)
+            const [activeBabId, setActiveBabId] = React.useState('bab-1');
+
+            // State Link Pembelajaran Guru (Binding Real-time)
+            const [babLinks, setBabLinks] = React.useState({
+                "bab-1": {
+                    video: "https://www.youtube.com/watch?v=FKe4qfX-f0o",
+                    pdf: "https://drive.google.com/file/d/1_kebugaran_jasmani_pdf",
+                    tugas: "https://classroom.google.com/c/MzcyODkx/t/bab1-tugas-mandiri"
+                },
+                "bab-2": {
+                    video: "https://www.youtube.com/watch?v=Xb4W5n_V_hY",
+                    pdf: "https://drive.google.com/file/d/2_gizi_seimbang_pdf",
+                    tugas: "" 
+                },
+                "bab-3": { video: "", pdf: "", tugas: "" },
+                "bab-4": { video: "", pdf: "", tugas: "" },
+                "bab-5": { video: "", pdf: "", tugas: "" },
+                "bab-6": { video: "", pdf: "", tugas: "" },
+                "bab-7": { video: "", pdf: "", tugas: "" },
+                "bab-8": { video: "", pdf: "", tugas: "" }
+            });
+
+            // State Input Form Panel Guru (Tab 2)
+            const [selectedBabTeacher, setSelectedBabTeacher] = React.useState('bab-1');
+            const [inputVideo, setInputVideo] = React.useState('');
+            const [inputPdf, setInputPdf] = React.useState('');
+            const [inputTugas, setInputTugas] = React.useState('');
+            const [teacherNotif, setTeacherNotif] = React.useState(false);
+
+            // State Simulator Bleep Test (Tab 4)
+            const [bleepActive, setBleepActive] = React.useState(false);
+            const [bleepLevel, setBleepLevel] = React.useState(1);
+            const [bleepShuttle, setBleepShuttle] = React.useState(1);
+            const [totalShuttles, setTotalShuttles] = React.useState(0);
+            const [testFinished, setTestFinished] = React.useState(false);
+            const [bleepHistory, setBleepHistory] = React.useState([]);
+
+            // State Kalkulator TKJI (Tab 4)
+            const [fittAge, setFittAge] = React.useState(13); 
+            const [fittGender, setFittGender] = React.useState('L');
+            const [tkjiResult, setTkjiResult] = React.useState(null);
+
+            // State Pelacak FITT (Tab 5)
+            const [fittFreq, setFittFreq] = React.useState(3); 
+            const [fittIntensity, setFittIntensity] = React.useState('Sedang');
+            const [fittTime, setFittTime] = React.useState(45); 
+            const [fittType, setFittType] = React.useState('Kardio & Senam');
+            const [fittLogs, setFittLogs] = React.useState([
+                { tanggal: "10 Juni 2026", freq: 3, intensity: "Sedang", time: 45, type: "Kardio & Senam" }
+            ]);
+
+            // State AI Assistant Chat (FitGuru AI)
+            const [chatMessages, setChatMessages] = React.useState([
+                { sender: 'ai', text: "Halo! Saya FitGuru AI Personal Coach. Tanyakan apa saja tentang teknik pemanasan, analisis gerakan FITT, hitungan target denyut nadi, atau cara meningkatkan daya tahan kardiovaskular Anda!" }
+            ]);
+            const [chatInput, setChatInput] = React.useState('');
+            const [aiIsTyping, setAiIsTyping] = React.useState(false);
+
+            // ==========================================
+            // LOGIKA SPEECH SYNTHESIS (INDONESIAN VOICE)
+            // ==========================================
+            const speakIndonesian = (text) => {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel(); 
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'id-ID';
+                    
+                    const voices = window.speechSynthesis.getVoices();
+                    const localVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+                    if (localVoice) {
+                        utterance.voice = localVoice;
+                    }
+                    utterance.rate = 1.05;
+                    window.speechSynthesis.speak(utterance);
+                }
+            };
+
+            React.useEffect(() => {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.getVoices();
+                }
+            }, []);
+
+            // Sinkronisasi form input guru ketika bab yang diedit diubah
+            React.useEffect(() => {
+                const links = babLinks[selectedBabTeacher] || { video: "", pdf: "", tugas: "" };
+                setInputVideo(links.video || "");
+                setInputPdf(links.pdf || "");
+                setInputTugas(links.tugas || "");
+            }, [selectedBabTeacher, babLinks]);
+
+            // SINKRONISASI UMUR OTOMATIS JIKA USER LOGIN ADALAH SISWA
+            React.useEffect(() => {
+                if (userSession && userSession.role === 'siswa') {
+                    setFittAge(userSession.jenjang === 7 ? 13 : userSession.jenjang === 8 ? 14 : 15);
+                }
+            }, [userSession]);
+
+            // ==========================================
+            // LOGIKA & HANDLER EVENT
+            // ==========================================
+            const handleLogout = () => {
+                if (confirm('Apakah Anda yakin ingin keluar dari portal FitGuru?')) {
+                    setUserSession(null);
+                    setActiveTab('handbook');
+                }
+            };
+
+            const handleSaveLinks = (e) => {
+                e.preventDefault();
+                setBabLinks(prev => ({
+                    ...prev,
+                    [selectedBabTeacher]: {
+                        video: inputVideo,
+                        pdf: inputPdf,
+                        tugas: inputTugas
+                    }
+                }));
+                setTeacherNotif(true);
+                setTimeout(() => setTeacherNotif(false), 3000);
+            };
+
+            // ==========================================
+            // ENGINE SIMULATOR BLEEP TEST & SMART ANALYTICS
+            // ==========================================
+            React.useEffect(() => {
+                let interval = null;
+                if (bleepActive) {
+                    interval = setInterval(() => {
+                        setBleepShuttle(prevShuttle => {
+                            let nextShuttle = prevShuttle + 1;
+                            let maxShuttlesForLevel = 7 + bleepLevel; 
+
+                            if (nextShuttle > maxShuttlesForLevel) {
+                                setBleepLevel(prevLevel => {
+                                    const nextLevel = prevLevel + 1;
+                                    speakIndonesian(`Naik ke Tingkat ${nextLevel}`);
+                                    return nextLevel;
+                                });
+                                nextShuttle = 1;
+                            } else {
+                                speakIndonesian(`Balikan ${nextShuttle}`);
+                            }
+
+                            setTotalShuttles(t => t + 1);
+                            return nextShuttle;
+                        });
+                    }, 4000); 
+                } else {
+                    clearInterval(interval);
+                }
+                return () => clearInterval(interval);
+            }, [bleepActive, bleepLevel]);
+
+            const startBleepTest = () => {
+                setTestFinished(false);
+                setBleepLevel(1);
+                setBleepShuttle(1);
+                setTotalShuttles(0);
+                setBleepActive(true);
+                speakIndonesian("Simulator Bleep Test dimulai. Bersiap di garis start. Tiga, dua, satu, lari!");
+            };
+
+            const stopBleepTest = () => {
+                setBleepActive(false);
+                setTestFinished(true);
+                speakIndonesian(`Latihan selesai. Anda menyelesaikan total ${totalShuttles} balikan.`);
+                calculateTKJI(totalShuttles);
+            };
+
+            // ==========================================
+            // KALKULATOR TKJI BINTANG 5
+            // ==========================================
+            const calculateTKJI = (shuttlesCount = totalShuttles) => {
+                const usia = fittAge; 
+                const gender = fittGender;
+                const laps = parseInt(shuttlesCount) || 12;
+
+                const estimasiVO2Max = parseFloat((15 + (laps * 0.38)).toFixed(2));
+                
+                let bintang = 1;
+                let keterangan = "Kurang Sekali";
+                let warnaKeterangan = "text-neonRed";
+
+                if (gender === 'L') {
+                    if (usia <= 13) {
+                        if (laps >= 42) { bintang = 5; keterangan = "Istimewa (Sangat Baik)"; warnaKeterangan = "text-neonEmerald"; }
+                        else if (laps >= 30) { bintang = 4; keterangan = "Baik"; warnaKeterangan = "text-neonCyan"; }
+                        else if (laps >= 21) { bintang = 3; keterangan = "Cukup"; warnaKeterangan = "text-neonPurple"; }
+                        else if (laps >= 12) { bintang = 2; keterangan = "Kurang"; warnaKeterangan = "text-neonAmber"; }
+                    } else { 
+                        if (laps >= 52) { bintang = 5; keterangan = "Istimewa (Sangat Baik)"; warnaKeterangan = "text-neonEmerald"; }
+                        else if (laps >= 38) { bintang = 4; keterangan = "Baik"; warnaKeterangan = "text-neonCyan"; }
+                        else if (laps >= 27) { bintang = 3; keterangan = "Cukup"; warnaKeterangan = "text-neonPurple"; }
+                        else if (laps >= 17) { bintang = 2; keterangan = "Kurang"; warnaKeterangan = "text-neonAmber"; }
+                    }
+                } else { 
+                    if (usia <= 13) {
+                        if (laps >= 30) { bintang = 5; keterangan = "Istimewa (Sangat Baik)"; warnaKeterangan = "text-neonEmerald"; }
+                        else if (laps >= 21) { bintang = 4; keterangan = "Baik"; warnaKeterangan = "text-neonCyan"; }
+                        else if (laps >= 14) { bintang = 3; keterangan = "Cukup"; warnaKeterangan = "text-neonPurple"; }
+                        else if (laps >= 8) { bintang = 2; keterangan = "Kurang"; warnaKeterangan = "text-neonAmber"; }
+                    } else { 
+                        if (laps >= 35) { bintang = 5; keterangan = "Istimewa (Sangat Baik)"; warnaKeterangan = "text-neonEmerald"; }
+                        else if (laps >= 25) { bintang = 4; keterangan = "Baik"; warnaKeterangan = "text-neonCyan"; }
+                        else if (laps >= 17) { bintang = 3; keterangan = "Cukup"; warnaKeterangan = "text-neonPurple"; }
+                        else if (laps >= 10) { bintang = 2; keterangan = "Kurang"; warnaKeterangan = "text-neonAmber"; }
+                    }
+                }
+
+                const hasil = {
+                    usia,
+                    gender: gender === 'L' ? 'Laki-laki' : 'Perempuan',
+                    totalBalikan: laps,
+                    vo2max: estimasiVO2Max,
+                    skorBintang: bintang,
+                    klasifikasi: keterangan,
+                    warna: warnaKeterangan
+                };
+
+                setTkjiResult(hasil);
+                setBleepHistory(prev => [hasil, ...prev]);
+            };
+
+            const addFittLog = (e) => {
+                e.preventDefault();
+                const newLog = {
+                    tanggal: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
+                    freq: fittFreq,
+                    intensity: fittIntensity,
+                    time: parseInt(fittTime),
+                    type: fittType
+                };
+                setFittLogs(prev => [newLog, ...prev]);
+                speakIndonesian("Rencana latihan FITT berhasil dicatat.");
+            };
+
+            const evaluateFittStatus = () => {
+                const totalMinutes = fittFreq * fittTime;
+                let status = "Belum Optimal";
+                let saran = "Tingkatkan frekuensi latihan minimal 3 kali seminggu untuk meningkatkan kebugaran jasmani harian.";
+                let statusColor = "text-neonAmber";
+
+                if (fittFreq >= 3 && totalMinutes >= 150) {
+                    status = "Sangat Sempurna (Sesuai WHO)";
+                    saran = "Pertahankan konsistensi ini! Kombinasikan latihan kekuatan otot dan kardio secara berimbang.";
+                    statusColor = "text-neonEmerald";
+                } else if (fittFreq >= 3 && totalMinutes >= 90) {
+                    status = "Cukup Aktif";
+                    saran = "Bagus! Anda sudah memenuhi batas minimal olahraga harian. Coba tambahkan 10 menit lagi di tiap sesi.";
+                    statusColor = "text-neonCyan";
+                }
+
+                return { status, totalMinutes, saran, statusColor };
+            };
+
+            // AI Chatbot Response Generator
+            const handleSendMessage = (e) => {
+                e.preventDefault();
+                if (!chatInput.trim()) return;
+
+                const userMsg = chatInput;
+                setChatMessages(prev => [...prev, { sender: 'user', text: userMsg }]);
+                setChatInput('');
+                setAiIsTyping(true);
+
+                setTimeout(() => {
+                    let aiResponse = "Saya mengerti pertanyaan Anda tentang aktivitas fisik. Latihan kardiovaskular secara teratur dapat meningkatkan efisiensi jantung dan kapasitas VO2 Max Anda. Jangan lupa melakukan pendinginan!";
+                    
+                    const lowerMsg = userMsg.toLowerCase();
+                    if (lowerMsg.includes('plank') || lowerMsg.includes('perut')) {
+                        aiResponse = "Untuk melakukan gerakan plank yang sempurna, pastikan siku sejajar di bawah bahu, kunci otot perut (core), dan jaga tubuh tetap lurus dari kepala hingga kaki.";
+                    } else if (lowerMsg.includes('denyut') || lowerMsg.includes('nadi') || lowerMsg.includes('jantung')) {
+                        aiResponse = `Berdasarkan usia Anda (${fittAge} tahun), denyut nadi maksimal Anda berkisar di angka ${220 - fittAge} BPM. Sangat penting untuk berolahraga di zona intensitas aman.`;
+                    } else if (lowerMsg.includes('bleep') || lowerMsg.includes('vo2')) {
+                        aiResponse = "Bleep Test membutuhkan daya tahan aerobik prima. Kuncinya adalah tidak berlari terlalu kencang di level-level awal. Pertahankan ritme langkah konstan dan berakselerasi bertahap.";
+                    } else if (lowerMsg.includes('kram') || lowerMsg.includes('sakit')) {
+                        aiResponse = "Jika Anda merasakan kram mendadak, segera hentikan latihan. Lakukan peregangan perlahan pada area otot yang tegang dan penuhi asupan hidrasi air tubuh Anda.";
+                    }
+
+                    setChatMessages(prev => [...prev, { sender: 'ai', text: aiResponse }]);
+                    setAiIsTyping(false);
+                    speakIndonesian(aiResponse);
+                }, 1500);
+            };
+
+            // I. 3. GERBANG KONDISIONAL MUTLAK: Mengunci aplikasi di awal
+            if (!userSession) {
+                return (
+                    <AuthLoginComponent 
+                        CLASSES={CLASSES} 
+                        STUDENT_DATA={STUDENT_DATA} 
+                        onLoginSuccess={(session) => setUserSession(session)} 
+                    />
+                );
+            }
+
+            return (
+                <div className="min-h-screen bg-[#0b0f19] text-white flex flex-col justify-between p-3 md:p-6 transition-all duration-500">
+                    
+                    {/* NAVBAR & BRANDING */}
+                    <header className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 pb-4 border-b border-borderGlass">
+                        <div className="flex items-center gap-3">
+                            <div className="p-3 rounded-2xl bg-gradient-to-tr from-neonPurple to-neonCyan">
+                                <LucideIcon name="dumbbell" className="w-6 h-6 text-midnight" />
+                            </div>
+                            <div className="text-center sm:text-left">
+                                <h1 className="heading-font text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-neonPurple via-neonCyan to-neonEmerald">
+                                    FITGURU v2.0
+                                </h1>
+                                <p className="text-[10px] text-slate-400 tracking-widest uppercase font-mono">PORTAL UTAMA</p>
+                            </div>
+                        </div>
+
+                        {/* NAV TAB NAVIGATION */}
+                        <div className="flex flex-wrap items-center bg-midnight/90 p-1.5 rounded-2xl border border-borderGlass">
+                            <button 
+                                onClick={() => setActiveTab('handbook')}
+                                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 ${activeTab === 'handbook' ? 'bg-neonPurple text-white shadow-neon-glow' : 'hover:bg-white/5 text-slate-300'}`}
+                            >
+                                <LucideIcon name="book-open" className="w-3.5 h-3.5" />
+                                <span>Buku Saku Digital</span>
+                            </button>
+                            
+                            <button 
+                                onClick={() => setActiveTab('bleep-test')}
+                                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 ${activeTab === 'bleep-test' ? 'bg-neonCyan text-midnight font-bold shadow-cyan-glow' : 'hover:bg-white/5 text-slate-300'}`}
+                            >
+                                <LucideIcon name="award" className="w-3.5 h-3.5" />
+                                <span>Bleep Test</span>
+                            </button>
+
+                            <button 
+                                onClick={() => setActiveTab('fitt-tracker')}
+                                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 ${activeTab === 'fitt-tracker' ? 'bg-neonEmerald text-midnight font-bold shadow-emerald-glow' : 'hover:bg-white/5 text-slate-300'}`}
+                            >
+                                <LucideIcon name="heart" className="w-3.5 h-3.5" />
+                                <span>FITT Tracker</span>
+                            </button>
+
+                            <button 
+                                onClick={() => setActiveTab('ai-assistant')}
+                                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 ${activeTab === 'ai-assistant' ? 'bg-[#1e1b4b] text-purple-300 border border-purple-500/20' : 'hover:bg-white/5 text-slate-300'}`}
+                            >
+                                <LucideIcon name="sparkles" className="w-3.5 h-3.5" />
+                                <span>Asisten AI</span>
+                            </button>
+
+                            {userSession.role === 'guru' && (
+                                <button 
+                                    onClick={() => setActiveTab('guru-panel')}
+                                    className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all duration-300 ${activeTab === 'guru-panel' ? 'bg-neonAmber text-midnight shadow-amber-glow' : 'hover:bg-white/5 text-slate-300'}`}
+                                >
+                                    <LucideIcon name="settings" className="w-3.5 h-3.5" />
+                                    <span>Control Guru</span>
+                                </button>
+                            )}
+                        </div>
+
+                        {/* STATUS USER & LOGOUT */}
+                        <div className="flex items-center gap-3">
+                            <div className="text-right hidden sm:block">
+                                <p className="text-xs font-bold text-slate-200">{userSession.name}</p>
+                                <p className="text-[10px] text-slate-400 font-mono">
+                                    {userSession.role === 'guru' ? 'NIP Pendidik: ' + userSession.nip : 'Siswa Kelas ' + userSession.kelas + ' (Jenjang ' + userSession.jenjang + ')'}
+                                </p>
+                            </div>
+                            <button 
+                                onClick={handleLogout}
+                                className="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-neonRed border border-red-500/20 text-xs font-semibold transition-all duration-300 flex items-center gap-1"
+                            >
+                                <LucideIcon name="log-out" className="w-3.5 h-3.5" />
+                                <span className="hidden md:inline">Keluar</span>
+                            </button>
+                        </div>
+                    </header>
+
+                    {/* MAIN CORE BODY VIEW */}
+                    <main className="flex-1 max-w-6xl w-full mx-auto flex flex-col justify-center">
+                        
+                        {/* TAB 2: CONTROL CENTER GURU */}
+                        {activeTab === 'guru-panel' && userSession.role === 'guru' && (
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fadeIn">
+                                <div className="lg:col-span-7 bg-deepGlass border border-borderGlass rounded-3xl p-6 shadow-neon-glow">
+                                    <h3 className="heading-font text-lg font-bold mb-1 flex items-center gap-2">
+                                        <LucideIcon name="settings" className="w-5 h-5 text-neonAmber" />
+                                        Pengendali Tautan Materi & Tugas Mandiri
+                                    </h3>
+                                    <p className="text-xs text-slate-400 mb-6">
+                                        Perbarui tautan video ajar, modul PDF, dan penugasan mandiri baru untuk bab-bab Kurikulum Merdeka Fase D secara real-time.
+                                    </p>
+
+                                    <form onSubmit={handleSaveLinks} className="space-y-4">
+                                        <div>
+                                            <label className="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1.5 font-mono">PILIH TARGET BAB PEMBELAJARAN</label>
+                                            <select
+                                                value={selectedBabTeacher}
+                                                onChange={(e) => setSelectedBabTeacher(e.target.value)}
+                                                className="w-full bg-[#050512] border border-borderGlass rounded-xl py-2.5 px-4 text-slate-200 text-xs focus:outline-none focus:border-neonAmber cursor-pointer"
+                                            >
+                                                {INITIAL_HANDBOOK.map((bab) => (
+                                                    <option key={bab.id} value={bab.id}>[{bab.nomor}] {bab.judul}</option>
+                                                ))}
+                                            </select>
+                                        </div>
+
+                                        <div className="space-y-3">
+                                            <div>
+                                                <label className="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1 font-mono">LINK VIDEO AJAR</label>
+                                                <input 
+                                                    type="url"
+                                                    value={inputVideo}
+                                                    onChange={(e) => setInputVideo(e.target.value)}
+                                                    placeholder="https://youtube.com/watch?v=..."
+                                                    className="w-full bg-[#050512] border border-borderGlass rounded-xl py-2 px-3 text-xs text-slate-200 focus:outline-none focus:border-neonAmber"
+                                                />
+                                            </div>
+
+                                            <div>
+                                                <label className="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1 font-mono">LINK MODUL PDF</label>
+                                                <input 
+                                                    type="url"
+                                                    value={inputPdf}
+                                                    onChange={(e) => setInputPdf(e.target.value)}
+                                                    placeholder="https://drive.google.com/file/d/..."
+                                                    className="w-full bg-[#050512] border border-borderGlass rounded-xl py-2 px-3 text-xs text-slate-200 focus:outline-none focus:border-neonAmber"
+                                                />
+                                            </div>
+
+                                            <div>
+                                                <label className="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1 font-mono text-neonAmber">LINK TUGAS PEMBELAJARAN BARU</label>
+                                                <input 
+                                                    type="url"
+                                                    value={inputTugas}
+                                                    onChange={(e) => setInputTugas(e.target.value)}
+                                                    placeholder="https://classroom.google.com/..."
+                                                    className="w-full bg-[#050512] border border-neonAmber/30 rounded-xl py-2 px-3 text-xs text-slate-200 focus:outline-none focus:border-neonAmber"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div className="pt-2 flex justify-between items-center">
+                                            <span className="text-xs text-neonEmerald font-mono">{teacherNotif ? '✓ Tautan berhasil dipublish' : ''}</span>
+                                            <button
+                                                type="submit"
+                                                className="px-5 py-2.5 bg-neonAmber text-midnight font-bold rounded-xl text-xs hover:bg-amber-400 transition"
+                                            >
+                                                Publish ke Sisi Siswa
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <div className="lg:col-span-5 bg-deepGlass border border-borderGlass rounded-3xl p-6">
+                                    <h4 className="font-bold text-sm mb-3">Daftar Penugasan Aktif</h4>
+                                    <div className="space-y-2">
+                                        {INITIAL_HANDBOOK.map((bab) => {
+                                            const links = babLinks[bab.id] || {};
+                                            const hasTugas = !!links.tugas;
+                                            return (
+                                                <div key={bab.id} className="p-3 rounded-xl bg-[#050512]/60 border border-borderGlass flex items-center justify-between text-xs">
+                                                    <div>
+                                                        <span className="font-bold text-slate-200">{bab.nomor}</span>
+                                                        <p className="text-[10px] text-slate-400 truncate max-w-[180px]">{bab.judul}</p>
+                                                    </div>
+                                                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${hasTugas ? 'bg-neonAmber/20 text-neonAmber border border-neonAmber/30' : 'bg-white/5 text-slate-500'}`}>
+                                                        {hasTugas ? 'TUGAS AKTIF' : 'KOSONG'}
+                                                    </span>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 3: STUDENT HANDBOOK (BUKU SAKU DIGITAL ACCORDION - STRICT CONDITIONAL RENDER) */}
+                        {activeTab === 'handbook' && (
+                            <div className="space-y-4 animate-fadeIn">
+                                <div className="p-4 rounded-3xl bg-deepGlass border border-borderGlass backdrop-blur">
+                                    <h3 className="heading-font text-lg font-bold flex items-center gap-2">
+                                        <LucideIcon name="book-open" className="w-5 h-5 text-neonPurple" />
+                                        Buku Saku Digital PJOK Fase D
+                                    </h3>
+                                    <p className="text-xs text-slate-400">
+                                        Daftar materi Kurikulum Merdeka dalam layout Accordion ringkas. Target Capaian Pembelajaran (CP) dan Tujuan Pembelajaran (TP) dikunci secara **mutlak** berdasarkan jenjang kelas login Anda.
+                                    </p>
+                                </div>
+
+                                <div className="space-y-2.5">
+                                    {INITIAL_HANDBOOK.map((bab) => {
+                                        const isOpened = activeBabId === bab.id;
+                                        const links = babLinks[bab.id] || {};
+                                        const hasTugas = !!links.tugas;
+
+                                        // Deteksi kelas otomatis dari userSession (Auto-Grade Matching)
+                                        const userGrade = userSession.role === 'siswa' ? userSession.jenjang : null;
+
+                                        return (
+                                            <div 
+                                                key={bab.id} 
+                                                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${isOpened ? 'bg-deepGlass border-neonPurple/50 shadow-neon-glow' : 'bg-midnight/70 border-borderGlass hover:border-slate-700'}`}
+                                            >
+                                                <button 
+                                                    onClick={() => setActiveBabId(isOpened ? '' : bab.id)}
+                                                    className="w-full p-4 text-left flex items-center justify-between text-xs"
+                                                >
+                                                    <div className="flex items-center gap-3">
+                                                        <span className={`px-2 py-1 rounded-lg text-[10px] font-bold font-mono ${isOpened ? 'bg-neonPurple text-white' : 'bg-white/5 text-slate-300'}`}>
+                                                            {bab.nomor}
+                                                        </span>
+                                                        <div>
+                                                            <h4 className="font-bold text-slate-100">{bab.judul}</h4>
+                                                            {!isOpened && <p className="text-[10px] text-slate-500 mt-0.5 truncate max-w-[280px] sm:max-w-xl">Topik Utama: {bab.topikUtama.join(', ')}</p>}
+                                                        </div>
+                                                    </div>
+                                                    <div className="flex items-center gap-2">
+                                                        {hasTugas && <span className="bg-neonAmber/20 text-neonAmber border border-neonAmber/20 text-[9px] font-mono px-1.5 py-0.5 rounded-full animate-pulse font-bold">Tugas Aktif</span>}
+                                                        <LucideIcon name={isOpened ? "chevron-up" : "chevron-down"} className="w-4 h-4 text-slate-400" />
+                                                    </div>
+                                                </button>
+
+                                                {isOpened && (
+                                                    <div className="p-4 pt-1 border-t border-borderGlass space-y-4 text-[11px] leading-relaxed">
+                                                        
+                                                        {/* LOGIKA FILTER MUTLAK BERDASARKAN USER GRADE */}
+                                                        {userSession.role === 'siswa' ? (
+                                                            // SISWA ONLY (FILTER KETAT BERDASARKAN GRADE)
+                                                            <div className="space-y-4">
+                                                                <div className="p-3 rounded-xl bg-midnight/80 border border-borderGlass">
+                                                                    <strong className="text-[10px] uppercase font-mono tracking-wider text-neonPurple block mb-1">Capaian Pembelajaran (CP) Kelas {userGrade}</strong>
+                                                                    <p className="text-slate-300 italic">{bab.cp}</p>
+                                                                </div>
+
+                                                                <div className="space-y-2">
+                                                                    <strong className="text-[10px] uppercase font-mono tracking-wider text-slate-400 block">Tujuan Pembelajaran (TP) Kelas {userGrade}</strong>
+                                                                    <div className="p-3 rounded-xl border bg-neonEmerald/10 border-neonEmerald/40 shadow-emerald-glow">
+                                                                        <span className="font-mono text-[9px] font-bold block mb-1 text-neonEmerald">🟢 TARGET AKTIF KELAS {userGrade}</span>
+                                                                        <p className="text-slate-200">
+                                                                            {userGrade === 7 && bab.tp7}
+                                                                            {userGrade === 8 && bab.tp8}
+                                                                            {userGrade === 9 && bab.tp9}
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        ) : (
+                                                            // GURU ONLY (TAMPILKAN SEMUA SECARA RUNTUT BERLABEL JELAS)
+                                                            <div className="space-y-4">
+                                                                <div className="p-3 rounded-xl bg-midnight/80 border border-borderGlass">
+                                                                    <strong className="text-[10px] uppercase font-mono tracking-wider text-slate-400 block mb-1">Capaian Pembelajaran (CP) Umum Fase D</strong>
+                                                                    <p className="text-slate-300 italic">{bab.cp}</p>
+                                                                </div>
+                                                                
+                                                                <div className="space-y-2">
+                                                                    <strong className="text-[10px] uppercase font-mono tracking-wider text-slate-400 block">Daftar Tujuan Pembelajaran (TP) Berdasarkan Tingkat</strong>
+                                                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                                                        <div className="p-3 rounded-xl border border-borderGlass bg-slate-900/50">
+                                                                            <span className="font-mono text-[9px] font-bold block mb-1 text-neonPurple">KELAS 7</span>
+                                                                            <p className="text-slate-200">{bab.tp7}</p>
+                                                                        </div>
+                                                                        <div className="p-3 rounded-xl border border-borderGlass bg-slate-900/50">
+                                                                            <span className="font-mono text-[9px] font-bold block mb-1 text-neonCyan">KELAS 8</span>
+                                                                            <p className="text-slate-200">{bab.tp8}</p>
+                                                                        </div>
+                                                                        <div className="p-3 rounded-xl border border-borderGlass bg-slate-900/50">
+                                                                            <span className="font-mono text-[9px] font-bold block mb-1 text-neonEmerald">KELAS 9</span>
+                                                                            <p className="text-slate-200">{bab.tp9}</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        )}
+
+                                                        {/* Dimensi Karakter Pancasila */}
+                                                        <div>
+                                                            <strong className="text-[10px] uppercase font-mono tracking-wider text-slate-400 block mb-1.5">Dimensi Karakter Pelajar Pancasila</strong>
+                                                            <div className="flex flex-wrap gap-1.5">
+                                                                {bab.dimensiPancasila.map((d, idx) => (
+                                                                    <span key={idx} className="px-2.5 py-1 rounded-full bg-slate-900 border border-borderGlass text-[9px] text-neonCyan font-medium flex items-center gap-1">
+                                                                        <span className="w-1.5 h-1.5 rounded-full bg-neonCyan"></span>
+                                                                        {d}
+                                                                    </span>
+                                                                ))}
+                                                            </div>
+                                                        </div>
+
+                                                        {/* Panel Tautan Akses Belajar */}
+                                                        <div className="pt-3 border-t border-borderGlass flex flex-wrap gap-2 items-center justify-between">
+                                                            <div className="flex gap-2">
+                                                                {links.video ? (
+                                                                    <a href={links.video} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 font-semibold flex items-center gap-1">
+                                                                        <LucideIcon name="video" className="w-3.5 h-3.5" /> Video Ajar
+                                                                    </a>
+                                                                ) : (
+                                                                    <span className="px-3 py-1.5 rounded-lg bg-white/5 text-slate-500 font-medium">Video Belum Ada</span>
+                                                                )}
+
+                                                                {links.pdf ? (
+                                                                    <a href={links.pdf} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 border border-sky-500/20 font-semibold flex items-center gap-1">
+                                                                        <LucideIcon name="file-text" className="w-3.5 h-3.5" /> Modul PDF
+                                                                    </a>
+                                                                ) : (
+                                                                    <span className="px-3 py-1.5 rounded-lg bg-white/5 text-slate-500 font-medium">PDF Belum Ada</span>
+                                                                )}
+                                                            </div>
+
+                                                            {/* TOMBOL TUGAS MANDIRI REAL-TIME BINDING */}
+                                                            {hasTugas ? (
+                                                                <a 
+                                                                    href={links.tugas} 
+                                                                    target="_blank" 
+                                                                    rel="noopener noreferrer"
+                                                                    className="px-4 py-2 rounded-xl bg-neonAmber/20 text-neonAmber border border-neonAmber/30 hover:bg-neonAmber/30 active:scale-95 transition-all duration-150 font-bold flex items-center gap-1.5 shadow-amber-glow"
+                                                                >
+                                                                    <span>📝 Tugas Mandiri</span>
+                                                                    <LucideIcon name="external-link" className="w-3.5 h-3.5 text-neonAmber" />
+                                                                </a>
+                                                            ) : (
+                                                                <span className="text-[10px] text-slate-500 italic">Tidak ada tugas aktif untuk bab ini.</span>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 4: BLEEP TEST SIMULATOR */}
+                        {activeTab === 'bleep-test' && (
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fadeIn">
+                                <div className="lg:col-span-6 bg-deepGlass border border-borderGlass rounded-3xl p-6 shadow-cyan-glow flex flex-col justify-between">
+                                    <div>
+                                        <h3 className="heading-font text-lg font-bold mb-1 flex items-center gap-2 text-neonCyan">
+                                            <LucideIcon name="award" className="w-5 h-5" />
+                                            Multi-Stage Fitness Simulator (Bleep Test)
+                                        </h3>
+                                        <p className="text-xs text-slate-400 mb-6">
+                                            Pengukur kapasitas asupan oksigen maksimal (VO2Max) standar nasional menggunakan asisten suara otomatis Indonesia.
+                                        </p>
+
+                                        <div className="bg-midnight border border-borderGlass p-6 rounded-2xl text-center space-y-4 mb-6">
+                                            <div className="flex justify-around items-center">
+                                                <div>
+                                                    <span className="block text-[10px] text-slate-500 font-mono">TINGKAT LEVEL</span>
+                                                    <span className="text-4xl font-extrabold text-neonCyan font-mono">{bleepLevel}</span>
+                                                </div>
+                                                <div className="border-l border-borderGlass h-10"></div>
+                                                <div>
+                                                    <span className="block text-[10px] text-slate-500 font-mono">BALIKAN SHUTTLE</span>
+                                                    <span className="text-4xl font-extrabold text-neonPurple font-mono">{bleepShuttle}</span>
+                                                </div>
+                                            </div>
+                                            <div className="pt-2 border-t border-white/5">
+                                                <span className="block text-[9px] text-slate-500 font-mono">TOTAL BALIKAN BERHASIL</span>
+                                                <span className="text-2xl font-bold text-slate-200">{totalShuttles} kali</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-3">
+                                        {!bleepActive ? (
+                                            <button 
+                                                onClick={startBleepTest}
+                                                className="w-full py-3 bg-neonCyan text-midnight font-bold rounded-2xl text-xs hover:bg-cyan-400 transition flex items-center justify-center gap-2"
+                                            >
+                                                <LucideIcon name="play" className="w-4 h-4 text-midnight animate-pulse" />
+                                                Mulai Simulasi Test Mandiri
+                                            </button>
+                                        ) : (
+                                            <button 
+                                                onClick={stopBleepTest}
+                                                className="w-full py-3 bg-neonRed/20 border border-neonRed/40 text-neonRed font-bold rounded-2xl text-xs hover:bg-neonRed/35 transition flex items-center justify-center gap-2"
+                                            >
+                                                <LucideIcon name="square" className="w-4 h-4" />
+                                                Hentikan & Hitung Hasil
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+
+                                {/* Kalkulator TKJI */}
+                                <div className="lg:col-span-6 bg-deepGlass border border-borderGlass rounded-3xl p-6">
+                                    <h3 className="heading-font text-lg font-bold mb-4 text-slate-100">Kalkulator Kebugaran TKJI 5-Star</h3>
+                                    <div className="space-y-4 text-xs">
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label className="block text-[10px] text-slate-400 font-mono mb-1">UMUR SISWA (12-15 TAHUN)</label>
+                                                <input 
+                                                    type="number" 
+                                                    value={fittAge}
+                                                    onChange={(e) => setFittAge(parseInt(e.target.value) || 13)}
+                                                    className="w-full bg-[#050512] border border-borderGlass rounded-xl p-2.5 text-xs text-slate-200"
+                                                />
+                                            </div>
+                                            <div>
+                                                <label className="block text-[10px] text-slate-400 font-mono mb-1">JENIS KELAMIN</label>
+                                                <select 
+                                                    value={fittGender}
+                                                    onChange={(e) => setFittGender(e.target.value)}
+                                                    className="w-full bg-[#050512] border border-borderGlass rounded-xl p-2.5 text-xs text-slate-200"
+                                                >
+                                                    <option value="L">Laki-laki</option>
+                                                    <option value="P">Perempuan</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-[10px] text-slate-400 font-mono mb-1">JUMLAH BALIKAN MULTI-STAGE</label>
+                                            <div className="flex gap-2">
+                                                <input 
+                                                    type="number" 
+                                                    value={totalShuttles}
+                                                    onChange={(e) => setTotalShuttles(parseInt(e.target.value) || 0)}
+                                                    className="flex-1 bg-[#050512] border border-borderGlass rounded-xl p-2.5 text-xs font-mono text-neonCyan"
+                                                />
+                                                <button 
+                                                    onClick={() => calculateTKJI()}
+                                                    className="px-4 py-2 bg-neonPurple text-white font-bold rounded-xl text-xs hover:bg-purple-600 transition"
+                                                >
+                                                    Kalkulasi Skor
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {tkjiResult && (
+                                            <div className="p-4 rounded-2xl bg-[#050512] border border-borderGlass space-y-3">
+                                                <div className="flex justify-between items-center pb-2 border-b border-white/5">
+                                                    <span className="text-slate-400 font-mono text-[10px]">KLASIFIKASI KEBUGARAN</span>
+                                                    <span className={`font-bold font-mono text-[11px] ${tkjiResult.warna}`}>{tkjiResult.klasifikasi}</span>
+                                                </div>
+                                                <div className="flex justify-between items-center text-[10px] font-mono text-slate-300">
+                                                    <span>Kapasitas VO2Max Estimasi:</span>
+                                                    <span className="font-bold text-white">{tkjiResult.vo2max} mL/kg/min</span>
+                                                </div>
+                                                <div className="flex items-center justify-between pt-1">
+                                                    <span className="text-slate-400 text-[10px]">PERINGKAT BINTANG TKJI:</span>
+                                                    <div className="flex gap-1">
+                                                        {[1, 2, 3, 4, 5].map((s) => (
+                                                            <span key={s} className={`text-sm ${s <= tkjiResult.skorBintang ? 'text-neonAmber' : 'text-slate-700'}`}>★</span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 5: PELACAK FITT */}
+                        {activeTab === 'fitt-tracker' && (
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fadeIn">
+                                <div className="lg:col-span-5 bg-deepGlass border border-borderGlass rounded-3xl p-6">
+                                    <h3 className="heading-font text-lg font-bold mb-1 flex items-center gap-2 text-neonEmerald">
+                                        <LucideIcon name="heart" className="w-5 h-5 text-neonEmerald animate-pulse" />
+                                        Pelacak Rencana FITT Personal
+                                    </h3>
+                                    <p className="text-xs text-slate-400 mb-6">
+                                        Monitor frekuensi harian, intensitas denyut nadi, durasi waktu, serta tipe jenis olahraga fisik Anda.
+                                    </p>
+
+                                    <form onSubmit={addFittLog} className="space-y-4 text-xs">
+                                        <div>
+                                            <label className="block text-[10px] font-semibold text-slate-400 font-mono mb-1">FREKUENSI (KALI SEMINGGU)</label>
+                                            <input 
+                                                type="number" 
+                                                value={fittFreq}
+                                                onChange={(e) => setFittFreq(parseInt(e.target.value) || 3)}
+                                                className="w-full bg-[#050512] border border-borderGlass rounded-xl p-2.5 text-xs font-mono text-neonEmerald"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-[10px] font-semibold text-slate-400 font-mono mb-1">INTENSITAS AKTIVITAS</label>
+                                            <select 
+                                                value={fittIntensity}
+                                                onChange={(e) => setFittIntensity(e.target.value)}
+                                                className="w-full bg-[#050512] border border-borderGlass rounded-xl p-2.5 text-xs text-slate-200 font-mono"
+                                            >
+                                                <option value="Ringan">Ringan (&lt;60% target harian)</option>
+                                                <option value="Sedang">Sedang (60% - 75% target harian)</option>
+                                                <option value="Tinggi">Tinggi (&gt;75% target harian)</option>
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-[10px] font-semibold text-slate-400 font-mono mb-1">WAKTU DURASI (MENIT / SESI)</label>
+                                            <input 
+                                                type="number" 
+                                                value={fittTime}
+                                                onChange={(e) => setFittTime(parseInt(e.target.value) || 30)}
+                                                className="w-full bg-[#050512] border border-borderGlass rounded-xl p-2.5 text-xs font-mono text-neonEmerald"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-[10px] font-semibold text-slate-400 font-mono mb-1">TIPE OLAHRAGA</label>
+                                            <select 
+                                                value={fittType}
+                                                onChange={(e) => setFittType(e.target.value)}
+                                                className="w-full bg-[#050512] border border-borderGlass rounded-xl p-2.5 text-xs text-slate-200 font-mono"
+                                            >
+                                                <option value="Kardio & Senam">Kardio & Senam Ritmik</option>
+                                                <option value="Latihan Kekuatan Otot">Latihan Kekuatan (Push-up, Sit-up)</option>
+                                                <option value="Ketangkasan Permainan">Permainan Bola (Bulu Tangkis/Voli)</option>
+                                                <option value="Peregangan & Yoga">Peregangan & Fleksibilitas</option>
+                                            </select>
+                                        </div>
+
+                                        <button type="submit" className="w-full mt-4 py-2.5 bg-neonEmerald text-midnight font-bold rounded-xl hover:bg-emerald-400 transition">
+                                            Simpan Rencana Latihan
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div className="lg:col-span-7 space-y-6">
+                                    {(() => {
+                                        const evalData = evaluateFittStatus();
+                                        return (
+                                            <div className="bg-deepGlass border border-borderGlass rounded-3xl p-6 shadow-emerald-glow space-y-4">
+                                                <h4 className="heading-font text-sm font-bold">Analisis Kepatuhan Volume Olahraga</h4>
+                                                <div className="flex justify-between items-center p-3 rounded-2xl bg-[#050512] border border-borderGlass">
+                                                    <span className="text-[10px] text-slate-400 font-mono">EVALUASI WHO</span>
+                                                    <span className={`font-bold font-mono text-xs ${evalData.statusColor}`}>{evalData.status}</span>
+                                                </div>
+                                                <div className="text-xs space-y-2 leading-relaxed">
+                                                    <div className="flex justify-between text-slate-300 font-mono text-[10px]">
+                                                        <span>Total Waktu Latihan:</span>
+                                                        <span className="font-bold text-white">{evalData.totalMinutes} menit / minggu</span>
+                                                    </div>
+                                                    <p className="text-[11px] text-slate-400 pt-1 border-t border-white/5">{evalData.saran}</p>
+                                                </div>
+                                            </div>
+                                        );
+                                    })()}
+
+                                    <div className="bg-deepGlass border border-borderGlass rounded-3xl p-6 space-y-3">
+                                        <h4 className="text-xs font-bold font-mono tracking-wide uppercase text-slate-400">Jurnal Riwayat Latihan</h4>
+                                        <div className="space-y-2 max-h-[160px] overflow-y-auto">
+                                            {fittLogs.map((log, idx) => (
+                                                <div key={idx} className="p-3 rounded-xl bg-[#050512]/60 border border-borderGlass text-[11px] font-mono flex justify-between items-center">
+                                                    <div>
+                                                        <span className="text-slate-500">{log.tanggal}</span>
+                                                        <p className="text-slate-200 font-semibold mt-0.5">{log.type} • {log.intensity}</p>
+                                                    </div>
+                                                    <span className="text-neonEmerald font-bold">{log.freq}x/Minggu • {log.time}m</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB: ASISTEN AI (AI CHATBOT) */}
+                        {activeTab === 'ai-assistant' && (
+                            <div className="max-w-2xl mx-auto w-full bg-deepGlass border border-borderGlass rounded-3xl p-4 md:p-6 shadow-neon-glow flex flex-col h-[500px] justify-between animate-fadeIn">
+                                <div className="border-b border-borderGlass pb-3 mb-4 flex items-center justify-between">
+                                    <div className="flex items-center gap-2">
+                                        <div className="p-2 bg-purple-500/10 text-neonPurple rounded-xl border border-purple-500/20">
+                                            <LucideIcon name="sparkles" className="w-5 h-5 text-neonPurple animate-pulse" />
+                                        </div>
+                                        <div>
+                                            <h3 className="heading-font text-sm font-bold">FitGuru AI Coach</h3>
+                                            <p className="text-[9px] text-slate-400">Edukasi Kebugaran Adaptif 2026</p>
+                                        </div>
+                                    </div>
+                                    <span className="px-2 py-0.5 rounded bg-neonPurple/10 border border-neonPurple/20 text-[9px] text-purple-300 font-mono">
+                                        SPEECH ENABLED
+                                    </span>
+                                </div>
+
+                                {/* Chat Conversation */}
+                                <div className="flex-1 overflow-y-auto space-y-3 mb-4 pr-1">
+                                    {chatMessages.map((msg, i) => (
+                                        <div key={i} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                                            <div className={`p-3 rounded-2xl max-w-[85%] text-xs ${msg.sender === 'user' ? 'bg-neonPurple text-white rounded-tr-none' : 'bg-midnight border border-borderGlass text-slate-100 rounded-tl-none'}`}>
+                                                <span className="text-[8px] uppercase font-mono tracking-widest text-slate-400 block mb-1">
+                                                    {msg.sender === 'user' ? 'Anda' : 'Asisten AI'}
+                                                </span>
+                                                {msg.text}
+                                            </div>
+                                        </div>
+                                    ))}
+                                    {aiIsTyping && (
+                                        <div className="flex justify-start">
+                                            <div className="p-3 bg-midnight border border-borderGlass rounded-2xl rounded-tl-none text-xs text-slate-400 animate-pulse">
+                                                FitGuru AI sedang memikirkan respons...
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Quick Suggestions */}
+                                <div className="flex flex-wrap gap-1.5 mb-3">
+                                    <button 
+                                        type="button" 
+                                        onClick={() => setChatInput("Bagaimana posisi plank yang benar?")}
+                                        className="px-2.5 py-1 rounded bg-[#050512] hover:bg-slate-900 text-[10px] text-slate-400 border border-borderGlass"
+                                    >
+                                        💡 Posisi Plank
+                                    </button>
+                                    <button 
+                                        type="button" 
+                                        onClick={() => setChatInput(`Berapa target denyut jantung ideal untuk usia saya?`)}
+                                        className="px-2.5 py-1 rounded bg-[#050512] hover:bg-slate-900 text-[10px] text-slate-400 border border-borderGlass"
+                                    >
+                                        ❤️ Target Denyut Nadi
+                                    </button>
+                                    <button 
+                                        type="button" 
+                                        onClick={() => setChatInput("Tips agar kuat lari Bleep Test?")}
+                                        className="px-2.5 py-1 rounded bg-[#050512] hover:bg-slate-900 text-[10px] text-slate-400 border border-borderGlass"
+                                    >
+                                        🏃 Tips Bleep Test
+                                    </button>
+                                </div>
+
+                                {/* Input Form */}
+                                <form onSubmit={handleSendMessage} className="flex gap-2">
+                                    <input 
+                                        type="text"
+                                        value={chatInput}
+                                        onChange={(e) => setChatInput(e.target.value)}
+                                        placeholder="Tanyakan koreksi gerakan, tips lari, gizi seimbang..."
+                                        className="flex-1 bg-midnight border border-borderGlass rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-neonPurple focus:ring-1 focus:ring-neonPurple"
+                                    />
+                                    <button 
+                                        type="submit" 
+                                        className="p-2.5 rounded-xl bg-neonPurple hover:bg-purple-600 text-white font-bold transition flex items-center justify-center shrink-0"
+                                    >
+                                        <LucideIcon name="send" className="w-4 h-4 text-white" />
+                                    </button>
+                                </form>
+                            </div>
+                        )}
+
+                    </main>
+
+                    {/* APP FOOTER */}
+                    <footer className="max-w-6xl w-full mx-auto text-center py-6 border-t border-borderGlass mt-8 text-[10px] text-slate-500 font-mono flex flex-col md:flex-row items-center justify-between gap-4">
+                        <p>&copy; 2026 FitGuru Platform. Kurikulum Merdeka Fase D SMP.</p>
+                        <div className="flex items-center gap-4">
+                            <span className="hover:text-neonPurple transition cursor-pointer">Panduan Praktis</span>
+                            <span className="hover:text-neonCyan transition cursor-pointer">Bantuan Teknis</span>
+                            <span className="hover:text-white transition cursor-pointer">Kebijakan Privasi</span>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        // Render React DOM to root
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<FitGuruApp />);
+    </script>
+</body>
+</html>
